@@ -21,9 +21,9 @@
     "@cloudflare/vite-plugin": "1.70.2",
     "@fontsource-variable/fraunces": "5.3.0",
     "@fontsource-variable/outfit": "5.3.0",
-    "@sentry/cloudflare": "11.19.0",
-    "@sentry/core": "11.19.0",
-    "@sentry/tanstackstart-react": "11.19.0",
+    "@sentry/cloudflare": "11.20.0",
+    "@sentry/core": "11.20.0",
+    "@sentry/tanstackstart-react": "11.20.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.2",
     "@tailwindcss/vite": "4.3.5",
@@ -42,7 +42,7 @@
     "cmdk": "1.1.1",
     "dotenv-cli": "11.1.0",
     "framer-motion": "14.14.0",
-    "lucide-react": "1.81.0",
+    "lucide-react": "1.82.0",
     "playwright": "1.65.1",
     "radix-ui": "1.8.1",
     "react": "19.3.1",
@@ -50,7 +50,7 @@
     "react-dropzone": "20.2.1",
     "react-easy-crop": "6.2.5",
     "react-email": "6.11.17",
-    "recharts": "3.11.1",
+    "recharts": "3.11.2",
     "shadcn": "4.23.1",
     "sonner": "2.0.8",
     "tailwind-merge": "3.7.1",
@@ -81,7 +81,7 @@
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "4.168.0"
+    "wrangler": "4.169.0"
   },
   "devEngines": {
     "runtime": {
