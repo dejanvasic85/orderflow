@@ -42,7 +42,7 @@
     "cmdk": "1.1.1",
     "dotenv-cli": "11.1.0",
     "framer-motion": "14.14.0",
-    "lucide-react": "1.83.0",
+    "lucide-react": "1.84.0",
     "playwright": "1.65.1",
     "radix-ui": "1.8.1",
     "react": "19.3.1",
@@ -50,7 +50,7 @@
     "react-dropzone": "20.2.1",
     "react-easy-crop": "6.2.5",
     "react-email": "6.11.17",
-    "recharts": "3.11.2",
+    "recharts": "3.11.3",
     "shadcn": "4.23.1",
     "sonner": "2.0.8",
     "tailwind-merge": "3.7.1",
@@ -81,7 +81,7 @@
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "4.169.0"
+    "wrangler": "4.169.1"
   },
   "devEngines": {
     "runtime": {
@@ -90,5 +90,5 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
+  "packageManager": "pnpm@12.25.1+sha512.a6c677d7034d3d79af136f33db33cd6d4133d73fa565a06bd64a8f096d2537dd87a08d68e18ff377771ff51c18e2ec31be03b44670eb19e241890eae3aed016a"
 }
