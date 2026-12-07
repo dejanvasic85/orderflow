@@ -117,7 +117,7 @@ const baseInput = {
   placedByName: "Jane Smith",
   deliveryAddress: "1 Vine St",
   deliveryInstructions: "Leave at the rear door",
-  items: [{ productName: "Shiraz", boxes: 2, extraUnits: 1 }],
+  items: [{ productName: "Shiraz", qtyPerBox: 12, boxes: 2, extraUnits: 1 }],
 };
 
 function recipient(overrides: Partial<NotificationRecipient> = {}): NotificationRecipient {

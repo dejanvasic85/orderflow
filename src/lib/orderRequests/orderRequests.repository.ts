@@ -115,7 +115,7 @@ export type AllOrderHistoryFilter = { orderNumber?: number; page: number };
 
 export type AccountInfo = { name: string } | null;
 export type PlacedByInfo = { id: string; name: string; role: string } | null;
-export type ProductInfo = { id: string; name: string };
+export type ProductInfo = { id: string; name: string; qty_per_box: number };
 
 /** The only seam that talks to Supabase for order requests; no business rules here. */
 export type OrderRequestRepository = {
@@ -246,7 +246,10 @@ export function createOrderRequestRepository(): OrderRequestRepository {
 
     async findProductsByIds(productIds) {
       const admin = createSupabaseAdminClient();
-      const { data } = await admin.from("products").select("id, name").in("id", productIds);
+      const { data } = await admin
+        .from("products")
+        .select("id, name, qty_per_box")
+        .in("id", productIds);
       return data ?? [];
     },
   };
