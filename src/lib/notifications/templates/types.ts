@@ -1,5 +1,6 @@
 export type OrderEmailItem = {
   productName: string;
+  qtyPerBox: number | null;
   boxes: number;
   extraUnits: number;
 };

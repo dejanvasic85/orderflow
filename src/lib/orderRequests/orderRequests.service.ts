@@ -166,13 +166,17 @@ async function fireOrderNotification(
       ? { id: placedBy.id, name: placedBy.name, role: placedBy.role }
       : null;
   const { placedByName } = resolvePlacedByName(placedByUser);
-  const productMap = new Map(products.map((p) => [p.id, p.name]));
+  const productMap = new Map(products.map((p) => [p.id, p]));
 
-  const items = input.items.map((item) => ({
-    productName: productMap.get(item.productId) ?? item.productId,
-    boxes: item.boxes,
-    extraUnits: item.extraUnits,
-  }));
+  const items = input.items.map((item) => {
+    const product = productMap.get(item.productId);
+    return {
+      productName: product?.name ?? item.productId,
+      qtyPerBox: product?.qtyPerBox ?? null,
+      boxes: item.boxes,
+      extraUnits: item.extraUnits,
+    };
+  });
 
   await deps.notify({
     orderId: order.id,

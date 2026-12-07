@@ -122,7 +122,7 @@ function makeRepo(overrides: Partial<OrderRequestRepository> = {}): OrderRequest
     createOrderWithItems: vi.fn(),
     findAccountName: vi.fn().mockResolvedValue({ name: "Acme Wines" }),
     findPlacedByUser: vi.fn().mockResolvedValue({ id: "u-1", name: "Jane Smith", role: "user" }),
-    findProductsByIds: vi.fn().mockResolvedValue([{ id: "p-1", name: "Shiraz" }]),
+    findProductsByIds: vi.fn().mockResolvedValue([{ id: "p-1", name: "Shiraz", qtyPerBox: 12 }]),
     ...overrides,
   };
 }
@@ -213,8 +213,31 @@ describe("placeOrder", () => {
       placedByName: "Jane Smith",
       deliveryAddress: "1 Vine St",
       deliveryInstructions: null,
-      items: [{ productName: "Shiraz", boxes: 2, extraUnits: 1 }],
+      items: [{ productName: "Shiraz", qtyPerBox: 12, boxes: 2, extraUnits: 1 }],
     });
+  });
+
+  it("notifies with a null box size when the product is not found", async () => {
+    const repo = makeRepo({
+      createOrderWithItems: vi.fn().mockResolvedValue(ok({ id: "order-1", order_number: 7 })),
+      findProductsByIds: vi.fn().mockResolvedValue([]),
+    });
+    const notify = vi.fn().mockResolvedValue(undefined);
+    const deps: OrderRequestServiceDeps = {
+      repo,
+      session: vi.fn().mockResolvedValue({ id: "u-1" }),
+      authorize: vi.fn(),
+      notify,
+      log: fakeLog,
+    };
+
+    await placeOrder(deps, orderInput);
+
+    expect(notify).toHaveBeenCalledWith(
+      expect.objectContaining({
+        items: [{ productName: "p-1", qtyPerBox: null, boxes: 2, extraUnits: 1 }],
+      }),
+    );
   });
 });
 
