@@ -99,7 +99,8 @@ jobs:
       - name: Register Sentry deploy
         # Registers a deploy against the release the Build step already created (same commit
         # SHA), which is what populates Sentry's "Latest Deploys" widget.
-        run: vp exec sentry-cli deploys new --release "$GITHUB_SHA" -e production
+        # @sentry/cli v4 renamed the binary to `sentry` and moved deploys under `release`.
+        run: vp exec sentry release deploy "$SENTRY_ORG/$GITHUB_SHA" production
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ secrets.VITE_SENTRY_ORG }}
