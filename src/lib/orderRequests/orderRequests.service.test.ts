@@ -122,7 +122,7 @@ function makeRepo(overrides: Partial<OrderRequestRepository> = {}): OrderRequest
     createOrderWithItems: vi.fn(),
     findAccountName: vi.fn().mockResolvedValue({ name: "Acme Wines" }),
     findPlacedByUser: vi.fn().mockResolvedValue({ id: "u-1", name: "Jane Smith", role: "user" }),
-    findProductsByIds: vi.fn().mockResolvedValue([{ id: "p-1", name: "Shiraz", qtyPerBox: 12 }]),
+    findProductsByIds: vi.fn().mockResolvedValue([{ id: "p-1", name: "Shiraz", qty_per_box: 12 }]),
     ...overrides,
   };
 }

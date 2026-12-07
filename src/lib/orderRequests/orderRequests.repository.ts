@@ -115,7 +115,7 @@ export type AllOrderHistoryFilter = { orderNumber?: number; page: number };
 
 export type AccountInfo = { name: string } | null;
 export type PlacedByInfo = { id: string; name: string; role: string } | null;
-export type ProductInfo = { id: string; name: string; qtyPerBox: number };
+export type ProductInfo = { id: string; name: string; qty_per_box: number };
 
 /** The only seam that talks to Supabase for order requests; no business rules here. */
 export type OrderRequestRepository = {
@@ -250,7 +250,7 @@ export function createOrderRequestRepository(): OrderRequestRepository {
         .from("products")
         .select("id, name, qty_per_box")
         .in("id", productIds);
-      return (data ?? []).map((p) => ({ id: p.id, name: p.name, qtyPerBox: p.qty_per_box }));
+      return data ?? [];
     },
   };
 }

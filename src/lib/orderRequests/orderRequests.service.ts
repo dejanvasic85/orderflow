@@ -172,7 +172,7 @@ async function fireOrderNotification(
     const product = productMap.get(item.productId);
     return {
       productName: product?.name ?? item.productId,
-      qtyPerBox: product?.qtyPerBox ?? null,
+      qtyPerBox: product?.qty_per_box ?? null,
       boxes: item.boxes,
       extraUnits: item.extraUnits,
     };
