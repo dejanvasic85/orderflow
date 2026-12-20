@@ -60,7 +60,7 @@
   "devDependencies": {
     "@faker-js/faker": "10.6.0",
     "@playwright/test": "1.66.1",
-    "@sentry/cli": "4.8.0",
+    "@sentry/cli": "4.9.0",
     "@tailwindcss/typography": "0.5.20",
     "@tanstack/devtools-vite": "0.8.8",
     "@testing-library/dom": "10.4.2",

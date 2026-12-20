@@ -323,8 +323,8 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
       '@sentry/cli':
-        specifier: 4.8.0
-        version: 4.8.0
+        specifier: 4.9.0
+        version: 4.9.0
       '@tailwindcss/typography':
         specifier: 0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -2533,8 +2533,8 @@ packages:
     resolution: {integrity: sha512-HIRpw5de8VcIpySK4nhkYCQgyGG6uT4LFaSLjExffzNS9Zpm8HJMQj7wzrgku6Y4J2fWFxGJeEE1TmLWpxWXiw==}
     engines: {node: <22.15}
 
-  '@sentry/cli@4.8.0':
-    resolution: {integrity: sha512-1asM3YziFrAdG/Kc39047U4cELuUFkh9yGu7sY+vGnx3kkliiGchDi6lSVewRBpiJTqImTI7me7uOw5b0tv0Ww==}
+  '@sentry/cli@4.9.0':
+    resolution: {integrity: sha512-MSSV7nyi+/Nl6oE6ZVMidqoDGmN0Zvi+wsNs+n9vimboSQciAzjoIWx6BehoMdOlqBXV0H1WCBwZJaCQxo57RQ==}
     engines: {node: '>=20.0'}
     hasBin: true
 
@@ -7775,7 +7775,7 @@ snapshots:
       node-sqlite3-wasm: 0.8.59
     optional: true
 
-  '@sentry/cli@4.8.0':
+  '@sentry/cli@4.9.0':
     optionalDependencies:
       '@sentry/cli-sqlite-wasm': 0.8.59
 
