@@ -87,6 +87,6 @@ Admins upload product images directly from the browser to Cloudflare R2. File by
 5. Browser PUTs the WebP blob directly to the presigned URL
 6. The public R2 URL is saved to `products.image_url`
 
-R2 credentials (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`) are Worker secrets. `R2_BUCKET_NAME` and `R2_PUBLIC_BASE_URL` are `wrangler.jsonc` vars. See `.env.example` for local setup.
+R2 credentials (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`) are Worker secrets. `R2_BUCKET_NAME` and `R2_PUBLIC_BASE_URL` are `cloudflare.config.ts` vars. See `.env.example` for local setup.
 
 Cloudflare Image Transformations (`/cdn-cgi/image/`) can be layered on later for additional CDN-side resizing; client-side WebP conversion handles the bandwidth requirement for now.

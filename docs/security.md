@@ -161,8 +161,8 @@ reproduced the identical error, which is what finally ruled the email provider o
    Secret keys. It must be a `sb_secret_...` value; a legacy JWT (`eyJ...`) is also
    rejected this way.
 
-**Fix.** Set the `SUPABASE_SECRET_KEY` GitHub secret, then **redeploy**. `wrangler secret
-bulk` alone does not always roll a new worker version, so confirm `scriptVersion.id` in
+**Fix.** Set the `SUPABASE_SECRET_KEY` GitHub secret, then **redeploy**. Changing a
+secret alone does not always roll a new worker version, so confirm `scriptVersion.id` in
 the logs actually changed. Use the `workflow_dispatch` trigger on `deploy-prod.yml`
 rather than editing worker secrets by hand, hand edits drift from the manifest and are
 not reproducible.
