@@ -12,13 +12,12 @@
     "test:features:ui": "playwright test --config=test/features/playwright.config.ts --ui",
     "test:smoke": "playwright test --config=test/smoke/playwright.config.ts",
     "test:smoke:ui": "playwright test --config=test/smoke/playwright.config.ts --ui",
-    "deploy": "vp run build && vp exec wrangler deploy",
-    "start": "node --import ./instrument.server.mjs dist/server/index.js",
+    "deploy": "vp run build && vp exec cf deploy --prebuilt",
     "prepare": "vp config",
     "db:gentypes": "supabase gen types typescript --local > src/lib/database.types.ts"
   },
   "dependencies": {
-    "@cloudflare/vite-plugin": "1.72.4",
+    "@cloudflare/vite-plugin": "2.2.3",
     "@fontsource-variable/fraunces": "5.3.2",
     "@fontsource-variable/outfit": "5.3.1",
     "@sentry/cloudflare": "11.29.0",
@@ -72,6 +71,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "@vitest/coverage-v8": "catalog:",
+    "cf": "1.4.0",
     "dotenv": "18.0.10",
     "jsdom": "31.3.0",
     "supabase": "3.8.0",
@@ -80,8 +80,7 @@
     "typescript": "7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vitest": "catalog:",
-    "wrangler": "4.177.0"
+    "vitest": "catalog:"
   },
   "devEngines": {
     "runtime": {

@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  # The Worker every Preview belongs to, from wrangler.jsonc.
+  # The Worker every Preview belongs to, from cloudflare.config.ts.
   workerName: orderflow
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
           branch_slug="${branch_slug:0:24}"
           echo "preview_name=pr-${PR_NUMBER}-${branch_slug}" >> "$GITHUB_OUTPUT"
 
-      # One API call, so no checkout, install or wrangler is needed.
+      # One API call, so no checkout, install or CLI is needed.
       - name: Delete preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

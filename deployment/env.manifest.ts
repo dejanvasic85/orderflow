@@ -1,6 +1,6 @@
 /**
  * Single source of truth for which environment variables / secrets each CI context
- * needs, and what role each one plays. The deployment scripts (verifyEnv, syncWorkerSecrets)
+ * needs, and what role each one plays. The deployment scripts (verifyEnv, writeSecretsFile)
  * derive everything from this — so adding a new secret is a one-line edit here instead of
  * touching every workflow file.
  *
@@ -21,10 +21,10 @@ export type DeploymentContext = (typeof deploymentContexts)[number];
 
 /**
  * - build: consumed at build time (embedded into the client bundle, e.g. VITE_*)
- * - workerSecret: pushed to the Cloudflare Worker via `wrangler secret bulk`
- * - configVar: a non-secret worker `vars` value (lives in wrangler.jsonc in deploy; still
- *   required in process env for the e2e dev server). NEVER pushed via `secret bulk`.
- * - cli: used by a CLI step in the job (supabase/wrangler auth), never sent to the worker
+ * - workerSecret: pushed to the Cloudflare Worker via `--secrets-file`
+ * - configVar: a non-secret worker `vars` value (lives in cloudflare.config.ts in deploy; still
+ *   required in process env for the e2e dev server). NEVER pushed as a secret.
+ * - cli: used by a CLI step in the job (supabase/cf auth), never sent to the worker
  */
 export type EnvRole = "build" | "workerSecret" | "configVar" | "cli";
 
@@ -95,13 +95,13 @@ export const envManifest = [
   {
     name: "R2_BUCKET_NAME",
     requiredIn: ["e2e"],
-    // wrangler.jsonc `vars` in deploy — must not be pushed as a secret.
+    // cloudflare.config.ts `vars` in deploy — must not be pushed as a secret.
     roles: ["configVar"],
   },
   {
     name: "R2_PUBLIC_BASE_URL",
     requiredIn: ["e2e"],
-    // wrangler.jsonc `vars` in deploy — must not be pushed as a secret.
+    // cloudflare.config.ts `vars` in deploy — must not be pushed as a secret.
     roles: ["configVar"],
   },
   {
@@ -162,7 +162,7 @@ export function requiredFor(context: DeploymentContext): readonly EnvVarSpec[] {
   return envManifest.filter((spec) => (spec.requiredIn as readonly string[]).includes(context));
 }
 
-/** Specs that should be written to the Cloudflare Worker via `wrangler secret bulk`. */
+/** Specs that should be written to the Cloudflare Worker via `--secrets-file`. */
 export function workerSecretSpecs(): readonly EnvVarSpec[] {
   return envManifest.filter((spec) => (spec.roles as readonly string[]).includes("workerSecret"));
 }
