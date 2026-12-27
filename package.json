@@ -19,7 +19,7 @@
   "dependencies": {
     "@cloudflare/vite-plugin": "2.2.3",
     "@fontsource-variable/fraunces": "6.0.0",
-    "@fontsource-variable/outfit": "5.3.1",
+    "@fontsource-variable/outfit": "6.0.0",
     "@sentry/cloudflare": "11.29.0",
     "@sentry/core": "11.29.0",
     "@sentry/tanstackstart-react": "11.29.0",
