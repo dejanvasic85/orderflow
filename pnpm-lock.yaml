@@ -205,8 +205,8 @@ importers:
         specifier: 2.2.3
         version: 2.2.3(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2))(workerd@1.20261217.1)
       '@fontsource-variable/fraunces':
-        specifier: 6.0.1
-        version: 6.0.1
+        specifier: 6.0.2
+        version: 6.0.2
       '@fontsource-variable/outfit':
         specifier: 6.0.0
         version: 6.0.0
@@ -811,8 +811,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/fraunces@6.0.1':
-    resolution: {integrity: sha512-pJIQNJ5Wkg0HlNkhGlqeSHkOKeHlJPhYE9kDREBEk2+WXuKY4npe7rAE4WpollFdsx25KcuEdba3Fi+r8TCZVw==}
+  '@fontsource-variable/fraunces@6.0.2':
+    resolution: {integrity: sha512-XPrCYBSld7FrpOBTETVF52TcdmHpbs0b69ICQTBhzjuGeNMEVECN1BKXeilAOpjdsMXPYdIxzzFq9/4ohxyI4w==}
 
   '@fontsource-variable/outfit@6.0.0':
     resolution: {integrity: sha512-hwzsy4fgMO65Rmb3brRQT2LE3EhrgPX7iK+gHWy/hoqcOCPSWXjHmKgtbR0Of690AaCdJ8p0WN6NxHqRHr1T9A==}
@@ -6155,7 +6155,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/fraunces@6.0.1': {}
+  '@fontsource-variable/fraunces@6.0.2': {}
 
   '@fontsource-variable/outfit@6.0.0': {}
 
